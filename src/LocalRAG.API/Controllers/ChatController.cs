@@ -20,5 +20,16 @@ namespace LocalRAG.API.Controllers
             var response = await _aiService.ChatAsync("Say 'Hello from RAG' and nothing else.");
             return Ok(new { Response = response });
         }
+
+        [HttpPost("embed")]
+        public async Task<IActionResult> Embed([FromBody] string text)
+        {
+            var vector = await _aiService.GenerateEmbeddingAsync(text);
+            return Ok(new 
+            { 
+                Dimensions = vector.Length,
+                VectorSnippet = vector.Take(5)
+            });
+        }
     }
 }

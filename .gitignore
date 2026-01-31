@@ -5,6 +5,9 @@ obj/
 *.exe
 *.pdb
 
+# MSBuild/EF/Temp
+*.MSBuild.BuildHost.*
+
 # User-specific files
 *.user
 *.suo
