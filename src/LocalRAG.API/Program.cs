@@ -1,6 +1,8 @@
 using Microsoft.SemanticKernel;
 using LocalRAG.Application.Interfaces;
+using LocalRAG.Application.Services;
 using LocalRAG.Infrastructure.Services;
+using LocalRAG.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
 using LocalRAG.Infrastructure.Data;
 
@@ -29,6 +31,8 @@ builder.Services.AddKernel()
 
 
 builder.Services.AddScoped<IAIService, SemanticKernelService>();
+builder.Services.AddScoped<IDocumentService, DocumentService>();
+builder.Services.AddScoped<IKnowledgeRepository, KnowledgeRepository>();
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
@@ -36,11 +40,8 @@ builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
 
-if (app.Environment.IsDevelopment())
-{
-    app.UseSwagger();
-    app.UseSwaggerUI();
-}
+app.UseSwagger();
+app.UseSwaggerUI();
 
 app.MapControllers();
 app.Run();
